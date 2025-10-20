@@ -74,6 +74,7 @@ class Coordinates:
         self.destination_timestamp += total_seconds
 
     def move_to(self, destination):
+        """TODO: Implement this function"""
         self.destination_timestamp = destination_to_timestamp(destination)
 
 
