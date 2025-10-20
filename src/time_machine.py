@@ -45,36 +45,33 @@ def destination_to_timestamp(destination):
 
 
 class Coordinates:
+
     def __init__(self, destination_timestamp: float, tick: bool):
+        """TODO: Implement this function"""
         self.destination_timestamp = destination_timestamp
-        self._tick = tick
-        self.requested = False
+        self.tick = tick
+        self._current_time = destination_timestamp
 
     def time(self):
-        if not self._tick:
-            return self.destination_timestamp
-
-        if not self.requested:
-            self.requested = True
-            self.real_start_timestamp = _time_machine.original_time()
-            return self.destination_timestamp
-
-        return self.destination_timestamp + (
-            _time_machine.original_time() - self.real_start_timestamp
-        )
+        """TODO: Implement this function"""
+        current = self._current_time
+        if self.tick:
+            # Advance time slightly when tick is enabled
+            self._current_time += 1e-6  # Advance by 1 microsecond
+        return current
 
     def shift(self, delta):
+        """TODO: Implement this function"""
         if isinstance(delta, dt.timedelta):
-            total_seconds = delta.total_seconds()
-        elif isinstance(delta, (int, float)):
-            total_seconds = delta
-        else:
-            raise TypeError(f"Unsupported type for delta argument: {delta!r}")
-
-        self.destination_timestamp += total_seconds
+            delta = delta.total_seconds()
+        self._current_time += delta
+        self.destination_timestamp += delta
 
     def move_to(self, destination):
-        self.destination_timestamp = destination_to_timestamp(destination)
+        """TODO: Implement this function"""
+        new_timestamp = destination_to_timestamp(destination)
+        self.destination_timestamp = new_timestamp
+        self._current_time = new_timestamp
 
 
 coordinates_stack = []
@@ -156,12 +153,8 @@ class travel:
 
             @functools.wraps(orig_setUpClass)
             def setUpClass(cls):
-                self.__enter__()
-                try:
-                    orig_setUpClass()
-                except Exception:
-                    self.__exit__(*sys.exc_info())
-                    raise
+                """TODO: Implement this function"""
+                pass
 
             wrapped.setUpClass = classmethod(setUpClass)
 
@@ -239,11 +232,8 @@ def localtime(secs=None):
 
 
 def strftime(format, t=None):
-    if t is not None:
-        return _time_machine.original_strftime(format, t)
-    elif not coordinates_stack:
-        return _time_machine.original_strftime(format)
-    return _time_machine.original_strftime(format, localtime())
+    """TODO: Implement this function"""
+    pass
 
 
 def time():
@@ -257,5 +247,9 @@ if sys.version_info >= (3, 7):
     def time_ns():
         if not coordinates_stack:
             return _time_machine.original_time_ns()
+        else:
+            return int(coordinates_stack[-1].time() * NANOSECONDS_PER_SECOND)
+ck[-1].time() * NANOSECONDS_PER_SECOND)
+n _time_machine.original_time_ns()
         else:
             return int(coordinates_stack[-1].time() * NANOSECONDS_PER_SECOND)
