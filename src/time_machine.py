@@ -85,20 +85,16 @@ coordinates_stack = []
 # values.
 if sys.version_info >= (3, 7):
     uuid_generate_time_attr = "_generate_time_safe"
-else:
-    uuid_generate_time_attr = "_uuid_generate_time"
-uuid_generate_time_patcher = mock.patch.object(uuid, uuid_generate_time_attr, new=None)
-uuid_uuid_create_patcher = mock.patch.object(uuid, "_UuidCreate", new=None)
-# We need to cause the functions to be loaded before we try patch them out,
-# which is done by this internal function in Python 3.7+
-if sys.version_info >= (3, 7):
-    uuid_idempotent_load_system_functions = uuid._load_system_functions
-else:
+    def __init__(self, destination, *, tick=True, tz_offset=None):
 
-    def uuid_idempotent_load_system_functions():
-        pass
+        if tz_offset is not None:
+            if isinstance(tz_offset, dt.timedelta):
+                tz_offset = tz_offset.total_seconds()
 
+            if not isinstance(tz_offset, (float, int)):
+                raise TypeError(f"Unsupported tz_offset {tz_offset!r}")
 
+        self.destination_timestamp = destination_timestamp
 class travel:
     def __init__(self, destination, *, tick=True, tz_offset=None):
         destination_timestamp = destination_to_timestamp(destination)
