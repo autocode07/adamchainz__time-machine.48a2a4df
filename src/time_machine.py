@@ -116,20 +116,8 @@ class travel:
         self.tick = tick
 
     def start(self):
-        global coordinates_stack
-
-        _time_machine.patch_if_needed()
-
-        if not coordinates_stack:
-            uuid_idempotent_load_system_functions()
-            uuid_generate_time_patcher.start()
-            uuid_uuid_create_patcher.start()
-
-        coordinates = Coordinates(
-            destination_timestamp=self.destination_timestamp, tick=self.tick,
-        )
-        coordinates_stack.append(coordinates)
-        return coordinates
+        """TODO: Implement this function"""
+        pass
 
     def stop(self):
         global coordinates_stack
